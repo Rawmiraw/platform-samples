@@ -5,6 +5,7 @@ on:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
@@ -45,15 +46,15 @@ jobs:
       - name: Run local tests
         run: ./gradlew testDebug
 
-      - name: Upload build outputs (APKs)
-        uses: actions/upload-artifact@v3
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v4
         with:
-          name: build-outputs
-          path: app/build/outputs
+          name: installable-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload build reports
         if: always()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: build-reports
           path: app/build/reports
